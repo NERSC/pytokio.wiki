@@ -2,7 +2,7 @@
 
 ## Design
 
-TBD
+[[pytoktio2-high-level-architecture.png]]
 
 ## API Conventions
 
