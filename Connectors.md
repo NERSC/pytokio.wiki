@@ -2,12 +2,12 @@ Connectors are stateful connections to metrics providers.  Each connector module
 
 1. a class that contains all of the state necessary to describe the underlying provider
     - `__init__()`
-    - `__enter__()` - not committed to keeping this
-    - `__exit__()` - not committed to keeping this
-    - `__die__()` - not committed to keeping this
+    - `__enter__()` - not committed to keeping this, and it only exists for the `LMTDB` class
+    - `__exit__()` - not committed to keeping this, and it only exists for the `LMTDB` class
+    - `__die__()` - not committed to keeping this, and it only exists for the `LMTDB` class
     - `close()` - nominally a clean way to destroy the stateful connection
     - private and public methods as necessary
-2. a `connect()` function - this just wraps the initialization of the connector's class
+2. a `connect()` function - this just wraps the initialization of the connector's class.  I'm not keen on keeping this since some connectors (like `craysdb.py`) may contain multiple connectors (or something)
 
 ## Existing Connectors
 
