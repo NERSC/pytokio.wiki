@@ -2,6 +2,7 @@ Connectors are stateful connections to metrics providers.  Each connector module
 
 1. a class that contains all of the state necessary to describe the underlying provider
     - `__init__()`
+    - `__repr__()` - only `CraySDBProc` correctly implements this, but _all_ connectors should
     - `__enter__()` - not committed to keeping this, and it only exists for the `LMTDB` class
     - `__exit__()` - not committed to keeping this, and it only exists for the `LMTDB` class
     - `__die__()` - not committed to keeping this, and it only exists for the `LMTDB` class
@@ -13,7 +14,8 @@ Connectors are stateful connections to metrics providers.  Each connector module
 
 Here are the connectors currently (as of May 26, 2017) implemented:
 
-connector   | class   | derived from
-------------|---------|-------------
-`hdf5.py`   | `HDF5`  | `h5py.File`
-`lmt.py`    | `LMTDB` | none (though relies on `MySQLdb`)
+connector    | class         | derived from
+-------------|---------------|----------------------------------
+`hdf5.py`    | `HDF5`        | `h5py.File`
+`lmt.py`     | `LMTDB`       | none (though relies on `MySQLdb`)
+`craysdb.py` | `CraySDBProc` | `dict`
