@@ -7,20 +7,28 @@ The [examples subdirectory](../blob/master/examples/) will contain Jupyter noteb
 - NERSC's Lustre data stored in HDF5 is saved to the NERSC Global File System, so accessing it requires access to an NGF mount (e.g., from https://jupyter.nersc.gov/)
 - The job accounting and diameter data relies on Slurm accounting database access via the `sacct` command.  Thus, it must be run from a system that can run `sacct -j 12345` and get the correct job information for job `12345`.
 
-## Design
-
-[[pytoktio2-high-level-architecture.png]]
-
-## API Conventions
-
-At present, the pytokio API is *not* stable and is subject to change.  That said, the basic API calls to load a dataset as a DataFrame are unlikely to change rapidly, as the functionality exists and development effort is being focused on new functionality, not refining API naming conventions.
-
-In brief, 
-
-- __stateful connectors__ are classes that wrap other stateful access mechanisms (MySQL, ElasticSearch, etc) and are not meant to be managed directly by pytokio users
-- __stateless interfaces__ (getters, e.g., `hdf5.get_dataframe_from_time_range()`) are the most convenient way to get data of interest, and this may or may not implement the stateful API under the hood.
-- __summarization__ API calls might be backend-specific and produce just high-level summary metrics (scalar quantities) that are easier to feed directly into large-scale correlation metrics
-
 ## Contributing
 
-Please don't commit directly to master.  Instead, make a branch of the form `yourname/yournewfeature` and issue a pull request so that a second party can review your changes.
+Please don't commit directly to master.  Instead, follow the protocol outlined below.
+
+### Major Features
+
+All major features should
+
+1. Have a GitHub issue opened describing the new feature
+2. Have a new branch named according to `yourname/githubissuenumber`; for example, a branch called `glennklockwood/issue23` will correspond to the feature described in Issue #23.
+
+and all commits should be pushed to this branch.  When the feature is complete, ensure that all unit/integration tests are passing, then create a pull request against master for that branch.  A second person should review your changes and accept the merge or provide feedback on what must be changed before the branch can be merged.
+
+### Bug Fixes
+
+Bug fixes which either
+
+1. require more than just a line or two of code changes, or
+2. already has a bug filed as a GitHub issue
+
+must follow the same guidelines as the Major Features changes above.  Create a new branch named `yourname/githubissuenumber`, fix the bug there, and then issue a pull request to master when it is complete.
+
+### VERY Minor Fixes
+
+Typos, one-line bug fixes, and similarly minor features can be pushed directly to master.  Please exercise good judgment when doing this; if your push to master introduces a new bug or breaks a test, you will be in trouble.
