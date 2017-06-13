@@ -28,3 +28,16 @@ Let's take a look at a few examples.
         - retrieves the nodelist for a specific Slurm jobid from the `slurm` grabber
         - retrieves the node positions from the `CraySDBProc` class 
         - finds the position of each node used by a slurm job and calculates its center of mass
+
+In general,
+
+- if a data source is probed by simply issuing a subprocess, parsing its output, and returning a few scalar values, it should be a __grabber__
+- if a data source is probed by establishing a stateful connection over which queries are issued, it should be a __connector__
+- if a data source requires loading an entire file into cache and then querying that cache, it should _probably_ be a __connector__.  As of June 2017, there are a few grabbers that violate this.
+    - `darshan` should probably be a connector that loads and caches a darshan log, like the HDF5 connector
+    - `nersc_lustate` should also probably be a connector
+    - `nersc_jobsdb` should also probably be a connector
+- if an imperative function requires accessing multiple data sources _or_ multiple files from the same data source, it should be implemented as a __tool__
+- if a function knows anything about how data files are stored on a site-specific file system, it should be implemented as a __tool__.  All site-specific configurations should be restricted to tools.
+    - For example, HDF5 files at NERSC are stored in `/global/project/projectdirs/pma/www/daily`, so any function that needs to know how to find an HDF5 file corresponding to a specific date should be a tool, not a connector or grabber
+    - Darshan logs at NERSC are stored in `/global/cscratch1/sd/darshanlogs`, so any function that needs to know how to find a specific Darshan log should be a tool
