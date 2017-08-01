@@ -1,5 +1,7 @@
 ## Design
 
+**NOTE** The following diagram is **OUT OF DATE**.  We have decided to merge _connectors_ and _grabbers_ into a single _connector_ entity.  Grabbers that used to return a dict are now represented by dict-derived classes.
+
 [[pytoktio2-high-level-architecture.png]]
 
 ## API Conventions
