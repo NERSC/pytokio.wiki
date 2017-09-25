@@ -100,3 +100,5 @@ The output should look something like:
             "topology_job_min_radius": 2.5603819159562025
         }
     ]
+
+Unfortunately there is no documentation for these counters, so contact the TOKIO developers if you need help.  Once the counter names stabilize, they will be documented here and within the tool itself.
