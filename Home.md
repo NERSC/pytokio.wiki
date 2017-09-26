@@ -18,7 +18,14 @@ All major features should
 1. Have a GitHub issue opened describing the new feature
 2. Have a new branch named according to `yourname/githubissuenumber`; for example, a branch called `glennklockwood/issue23` will correspond to the feature described in Issue #23.
 
-and all commits should be pushed to this branch.  When the feature is complete, ensure that all unit/integration tests are passing, then create a pull request against master for that branch.  A second person should review your changes and accept the merge or provide feedback on what must be changed before the branch can be merged.
+and all commits should be pushed to this branch.
+
+When the feature is complete, it must:
+
+1. have a test suite in the `tests/` subdirectory.  New `tokio.connectors`, `tokio.tools`, and CLI tools in `bin/` must be represented.
+2. demonstrate that _all_ unit/integration tests are passing.  This includes running tests that should not have been affected by your changes.
+
+Once this has all happened, create a pull request against master for that branch.  A second person should review your changes and accept the merge or provide feedback on what must be changed before the branch can be merged.  After the branch is merged, it can be deleted.
 
 ### Bug Fixes
 
