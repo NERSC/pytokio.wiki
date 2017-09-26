@@ -24,5 +24,5 @@ connector           | class           | derived from
 `nersc_isdct.py`    | `NerscIsdct`    | `dict`
 `nersc_jobsdb.py`   | `NerscJobsDb`   | `tokio.connectors.CachingDb`
 `hdf5.py`           | `Hdf5`          | `h5py.File`
-`lmt.py`            | `LmtDb          | none (this is changing to `CachingDb`)
+`lmt.py`            | `LmtDb`         | none (this is changing to `CachingDb`)
 `nersc_bb.py`       | `NerscCollectd` | none (this connetor will be deprecated)
