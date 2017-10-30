@@ -1,14 +1,11 @@
 ## Design
 
-**NOTE** The following diagram is **OUT OF DATE**.  We have decided to merge _connectors_ and _grabbers_ into a single _connector_ entity.  Grabbers that used to return a dict are now represented by dict-derived classes.
+The pytokio framework is composed of **connectors** and **tools**.
 
 [[pytoktio2-high-level-architecture.png]]
 
-## API Conventions
+**Connectors** interact with component-level characterization tools using each tool's native interface and data formats and translates these into semantically normalized data in standard Python data objects--dictionaries, Pandas dataframes, and numpy arrays.  Connectors are implemented as classes in the pytokio implementation.
 
-At present, the pytokio API is *not* stable and is subject to change.
+**Tools** provide convenient abstractions and site-specific configuration to simplify the process of running TOKIO analyses.  These tools interact with connectors, combine their data, and present the results to upstream applications such as analysis tools or REST-based web services.  `tokio.tool` API calls strive to be stateless and return initialized connector objects or simpler data (dictionaries, lists, etc) where appropriate.
 
-In brief, 
-
-- __connectors__ are classes that wrap access mechanisms (MySQL, ElasticSearch, etc)
-- __tools__ provide wrappers around __connectors__ that make using pytokio easier.  They may use site-specific configuration to simplify the process of knowing where to find specific data sources.
+All connectors are able to serialize their in-memory representations of their data structures into files that can be fed back into connectors (e.g., to cache the results of expensive SQL queries of immutable data) or transferred elsewhere for offline analysis.  The specific serialized format for each connector varies, but they strive to use common, self-describing formats where possible.
