@@ -16,7 +16,7 @@ Here are the connectors currently (as of September 26, 2017) implemented:
 
 connector           | class           | derived from
 --------------------|-----------------|----------------------------------
-`craysdb.py`        | `CraySdb        | `dict`
+`craysdb.py`        | `CraySdb`       | `dict`
 `slurm.py`          | `Slurm`         | `dict`
 `cachingdb.py`      | `CachingDb`     | none
 `darshan.py`        | `Darshan`       | `dict`
@@ -24,5 +24,5 @@ connector           | class           | derived from
 `nersc_isdct.py`    | `NerscIsdct`    | `dict`
 `nersc_jobsdb.py`   | `NerscJobsDb`   | `tokio.connectors.CachingDb`
 `hdf5.py`           | `Hdf5`          | `h5py.File`
-`lmt.py`            | `LmtDb`         | none (this is changing to `CachingDb`)
+`lmt.py`            | `LmtDb`         | `tokio.connectors.CachingDb`
 `nersc_bb.py`       | `NerscCollectd` | none (this connetor will be deprecated)
