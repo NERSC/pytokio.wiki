@@ -18,11 +18,9 @@ The `tests/` directory also contains a suite of self-contained functionality tes
 
 ## Contributing
 
-Please don't commit directly to master.  Instead, follow the protocol outlined below.
+The easiest way to contribute to pytokio is to fork it and issue pull requests with new features you've added.
 
-### Major Features
-
-All major features should
+If you have push access to the main pytokio repository, you must do the following to add new features:
 
 1. Have a GitHub issue opened describing the new feature
 2. Have a new branch named according to `yourname/githubissuenumber`; for example, a branch called `glennklockwood/issue23` will correspond to the feature described in Issue #23.
