@@ -37,16 +37,3 @@ When the feature is complete, it must:
 Any new example notebooks in `examples/` should be tested to the best of your ability, but there are currently no hard requirements to build unit tests for them.  This is subject to change in the future.
 
 Once this has all happened, create a pull request against master for that branch.  A second person should review your changes and accept the merge or provide feedback on what must be changed before the branch can be merged.  After the branch is merged, it can be deleted.
-
-### Bug Fixes
-
-Bug fixes which either
-
-1. require more than just a line or two of code changes, or
-2. already has a bug filed as a GitHub issue
-
-must follow the same guidelines as the Major Features changes above.  Create a new branch named `yourname/githubissuenumber`, fix the bug there, and then issue a pull request to master when it is complete.
-
-### VERY Minor Fixes
-
-Typos, one-line bug fixes, and similarly minor features can be pushed directly to master.  Please exercise good judgment when doing this; if your push to master introduces a new bug or breaks a test, you will be in trouble.
