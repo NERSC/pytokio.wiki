@@ -1,5 +1,12 @@
 # pytokio
 
+pytokio is a framework for connecting different sources of instrumentation and telemetry from storage and I/O subsystems in large computing systems.  It provides
+
+- **connectors** which translate the outputs of various standard tools into Python objects
+- **tools** which reduce the amount of boilerplate code necessary to utilize various tools in common ways
+
+This framework is intended to be the starting foundation for higher-level analysis tools that compare and analyze data from multiple sources.
+
 ## Getting Started
 
 The [examples subdirectory](../blob/master/examples/) contains Jupyter notebooks that demonstrate the basics of using the pytokio API to retrieve data.  Because pytokio uses existing data sources, **these notebooks must be run on a system that has access to the data source(s) you want**.  Specifically,
